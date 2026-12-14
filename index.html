@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lock In</title>
+<title>ME</title>
 <link rel="manifest" href="manifest.json">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-<meta name="theme-color" content="#5B48E0">
+<meta name="theme-color" content="#140A16">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Lock In">
+<meta name="apple-mobile-web-app-title" content="ME">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -310,13 +310,32 @@ textarea{resize:vertical;min-height:90px}
 .sw div{height:52px}
 .sw span{display:block;font-size:.78rem;padding:6px 8px;background:var(--surface)}
 .sw.on{border-color:var(--accent)}
+
+.side .brand img{width:30px;height:30px;border-radius:9px;display:block}
+/* notes */
+#v-notes{max-width:1040px}
+.notes{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.notes{grid-template-columns:1fr}.notes.editing .nlist{display:none}.notes:not(.editing) .neditor{display:none}}
+.nlist{display:grid;gap:8px;align-content:start}
+.nitem{text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:10px 12px;display:grid;gap:2px;min-width:0}
+.nitem b{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nitem small{color:var(--muted);font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nitem.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.neditor{display:grid;gap:10px}
+.neditor .ntitle{font-family:var(--display);font-size:1.4rem;font-weight:700;border:0;background:transparent;padding:4px 0}
+.neditor .ntitle:focus{outline:none;border-bottom:1px solid var(--line)}
+.neditor textarea{min-height:52vh;line-height:1.6;font-size:1rem}
+.nbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nbar .dsub{flex:1}
+@media (min-width:761px){#noteBack{display:none}}
 </style>
 </head>
 <body>
 <nav class="side" id="side" aria-label="Main">
-  <div class="brand"><i></i>Lock In</div>
+  <div class="brand"><img src="icon-192.png" alt="" width="30" height="30">ME</div>
   <a href="#" data-nav="home"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Today</span></a>
   <a href="#week" data-nav="week"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>My week</span></a>
+  <a href="#notes" data-nav="notes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Notes</span></a>
   <a href="#academics" data-nav="academics"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><span>Academics</span></a>
   <a href="#coaches" data-nav="coaches"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 1 1-3-6.2"/><path d="M21 4v5h-5"/><circle cx="12" cy="12" r="2"/></svg><span>Coaches</span></a>
   <a href="#streaks" data-nav="streaks"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 2 1 3 3 3 3s1-4 0-7z"/></svg><span>Streaks</span></a>
@@ -332,7 +351,7 @@ textarea{resize:vertical;min-height:90px}
 
 <!-- HOME -->
 <section class="view" id="v-home">
-  <header class="greet"><div><span class="date" id="date"></span><h1 id="greet">Lock In</h1></div></header>
+  <header class="greet"><div><span class="date" id="date"></span><h1 id="greet">ME</h1></div></header>
   <div class="summary">
     <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="prog" id="homeRing" cx="60" cy="60" r="52" style="stroke:var(--rest)"/></svg><b id="homeCount">0/6</b></div>
     <p><strong id="homeMsg">Let's get going</strong><span id="homeStreak"></span></p>
@@ -883,6 +902,24 @@ textarea{resize:vertical;min-height:90px}
   </div>
 </section>
 
+<!-- NOTES -->
+<section class="view" id="v-notes" hidden>
+  <a class="back" href="#">← Today</a>
+  <div class="row" style="align-items:center"><h1 style="flex:1 1 auto">Notes</h1><button class="btn" type="button" id="noteNew">+ New note</button></div>
+  <div class="notes" id="notesWrap">
+    <div class="nlist">
+      <input type="text" id="noteSearch" placeholder="Search notes" aria-label="Search notes">
+      <div class="nlist" id="noteList"></div>
+    </div>
+    <section class="panel neditor" id="noteEd">
+      <div class="nbar"><button class="ghost" type="button" id="noteBack" style="padding:6px 12px">‹ All notes</button><span class="dsub" id="noteMeta"></span>
+        <button class="ghost" type="button" id="notePin" style="padding:6px 12px">Pin</button><button class="ghost" type="button" id="noteDel" style="padding:6px 12px">Delete</button></div>
+      <input type="text" class="ntitle" id="noteTitle" placeholder="Title" aria-label="Note title">
+      <textarea id="noteBody" placeholder="Write anything…" aria-label="Note"></textarea>
+    </section>
+  </div>
+</section>
+
 <!-- CUSTOM HABIT -->
 <section class="view" id="v-custom" hidden style="max-width:640px">
   <a class="back" href="#">← Today</a>
@@ -915,7 +952,7 @@ let S={v:2,days:{},
     {id:"training",name:"Training",kind:"training"},{id:"chores",name:"Chores",kind:"chores"},
     {id:"plan",name:"Plan tomorrow",kind:"plan"},{id:"water",name:"Water & meals",kind:"water"}],
   chores:[{id:"c1",text:"Make bed / tidy room"},{id:"c2",text:"Dishes / kitchen"},{id:"c3",text:"Laundry"},{id:"c4",text:"Cooking"}],
-  tasks:[],playlist:[],mins:{focus:25,short:5,long:15},subject:"Chemistry",subjects:SUBJECTS.slice(),bottleL:1,bottleGoal:3,profile:null,fdcKey:"",recentFoods:[],savedMeals:[],deadlines:[],wakeTarget:"06:30",theme:"plum",events:[],grades:[],studyPlan:{},topics:{},noStreaks:[],goals:{name:"",ibAvg:6.5,trainDays:4,text:""}};
+  tasks:[],playlist:[],mins:{focus:25,short:5,long:15},subject:"Chemistry",subjects:SUBJECTS.slice(),bottleL:1,bottleGoal:3,profile:null,fdcKey:"",recentFoods:[],savedMeals:[],deadlines:[],wakeTarget:"06:30",theme:"plum",events:[],grades:[],studyPlan:{},topics:{},noStreaks:[],goals:{name:"",ibAvg:6.5,trainDays:4,text:""},notes:[]};
 try{const d=JSON.parse(localStorage.getItem(KEY));
   if(d&&d.v===2)S=Object.assign(S,d);
   else if(d){ // carry over version 1 data
@@ -927,7 +964,7 @@ const day=k=>{const r=S.days[k]||(S.days[k]=blank());const b=blank();for(const f
 const peek=k=>S.days[k]||{};
 const localSave=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 /* change stamps so two devices can merge day by day */
-const TOP=["habits","chores","tasks","playlist","mins","subject","subjects","bottleL","bottleGoal","profile","fdcKey","recentFoods","savedMeals","deadlines","wakeTarget","theme","events","grades","studyPlan","topics","noStreaks","goals"];
+const TOP=["habits","chores","tasks","playlist","mins","subject","subjects","bottleL","bottleGoal","profile","fdcKey","recentFoods","savedMeals","deadlines","wakeTarget","theme","events","grades","studyPlan","topics","noStreaks","goals","notes"];
 const topJSON=()=>JSON.stringify(TOP.map(f=>S[f]));
 const dayJSON=d=>{const {_t,...r}=d;return JSON.stringify(r)};
 let prev={top:"",days:{}};
@@ -1002,7 +1039,7 @@ function drawTimer(){
   $("timerPanel").classList.toggle("rest",mode!=="focus");
   $("phase").textContent=endAt?(mode==="focus"?"Focusing on "+S.subject:"On a break"):(left<total?"Paused":mode==="focus"?"Ready to focus":"Break ready");
   $("start").textContent=endAt?"Pause":left<total?"Resume":"Start";
-  document.title=endAt?fmt(left)+" · Lock In":"Lock In";
+  document.title=endAt?fmt(left)+" · ME":"ME";
   const c=$("chip");c.hidden=!endAt;if(endAt)c.textContent=(mode==="focus"?"Focusing ":"Break ")+fmt(left)+" ›"}
 function setMode(m){stop();mode=m;total=S.mins[m]*60;left=total;
   document.querySelectorAll(".mode").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===m));drawTimer()}
@@ -1606,7 +1643,7 @@ $("chatForm").onsubmit=async e=>{e.preventDefault();const q=$("chatIn").value.tr
   if(!aiCfg.key){log.push({role:"assistant",content:coachTips(c).join("\n")+"\n\nFor answers to any question, add a Claude API key in Settings."});renderCoaches();return}
   log.push({role:"assistant",content:"Thinking…"});renderCoaches();
   try{const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":aiCfg.key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
-      body:JSON.stringify({model:aiCfg.model||"claude-haiku-5-5",max_tokens:700,system:`You are the user's ${COACHES[c].role}, inside their personal Lock In app. ${G().name?"Their name is "+G().name+". ":""}Use their real data below. Be specific, practical and honest, and keep answers short (under 150 words) unless asked for more. Don't diagnose medical conditions; for health concerns, suggest seeing a doctor.\n\nUser data (JSON): ${coachContext()}`,
+      body:JSON.stringify({model:aiCfg.model||"claude-haiku-5-5",max_tokens:700,system:`You are the user's ${COACHES[c].role}, inside their personal app called ME. ${G().name?"Their name is "+G().name+". ":""}Use their real data below. Be specific, practical and honest, and keep answers short (under 150 words) unless asked for more. Don't diagnose medical conditions; for health concerns, suggest seeing a doctor.\n\nUser data (JSON): ${coachContext()}`,
       messages:log.slice(0,-1).filter(m=>m.content!=="Thinking…").slice(-12)})});
     const j=await r.json();log.pop();
     if(!r.ok)log.push({role:"assistant",content:`Couldn't get an answer: ${(j.error&&j.error.message)||r.status}. Check your API key and model in Settings.`});
@@ -1614,8 +1651,38 @@ $("chatForm").onsubmit=async e=>{e.preventDefault();const q=$("chatIn").value.tr
   catch(err){log.pop();log.push({role:"assistant",content:navigator.onLine?"Couldn't reach Claude. Try again in a moment.":"You're offline. Here are tips from your data instead:\n"+coachTips(c).join("\n")})}
   renderCoaches()};
 
+
+/* ---------- Notes ---------- */
+let noteSel=null,noteTimer=null,noteDelArm=false;
+const noteSort=a=>a.slice().sort((x,y)=>(y.pinned?1:0)-(x.pinned?1:0)||(y.updated||0)-(x.updated||0));
+const noteName=n=>n.title.trim()||(n.body.trim().split("\n")[0]||"Untitled note").slice(0,60);
+const noteWhen=t=>{const d=new Date(t),k=dayKey(d);return k===today()?d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}):wkLabel(k)};
+function renderNotes(){const all=noteSort(S.notes||[]),q=$("noteSearch").value.trim().toLowerCase();
+  if(noteSel&&!all.find(n=>n.id===noteSel))noteSel=null;
+  if(!noteSel&&all.length&&matchMedia("(min-width:761px)").matches)noteSel=all[0].id;
+  const list=q?all.filter(n=>(n.title+" "+n.body).toLowerCase().includes(q)):all;
+  $("noteList").innerHTML=list.length?list.map(n=>`<button type="button" class="nitem${n.id===noteSel?" on":""}" data-id="${n.id}"><b>${n.pinned?"★ ":""}${esc(noteName(n))}</b><small>${noteWhen(n.updated)} · ${esc(n.body.replace(/\s+/g," ").slice(0,70))||"No text"}</small></button>`).join(""):
+    `<p class="empty">${q?"No notes match that search.":"No notes yet. Tap “+ New note” to start writing."}</p>`;
+  const n=all.find(x=>x.id===noteSel);$("notesWrap").classList.toggle("editing",!!n);$("noteEd").hidden=!n;
+  if(!n)return;
+  const ae=document.activeElement;
+  if($("noteEd").dataset.id!==n.id||(ae!==$("noteTitle")&&ae!==$("noteBody"))){$("noteTitle").value=n.title;$("noteBody").value=n.body;$("noteEd").dataset.id=n.id}
+  $("noteMeta").textContent="Edited "+noteWhen(n.updated);$("notePin").textContent=n.pinned?"Unpin":"Pin";
+  if(!noteDelArm)$("noteDel").textContent="Delete"}
+function noteEdit(){const n=(S.notes||[]).find(x=>x.id===noteSel);if(!n)return;n.title=$("noteTitle").value;n.body=$("noteBody").value;n.updated=Date.now();
+  S.notes=S.notes.slice();localSave();clearTimeout(noteTimer);noteTimer=setTimeout(()=>{save();renderNotes()},700)}
+$("noteNew").onclick=()=>{const n={id:uid(),title:"",body:"",created:Date.now(),updated:Date.now(),pinned:false};S.notes=[n,...(S.notes||[])];noteSel=n.id;$("noteSearch").value="";save();
+  if(location.hash!=="#notes")location.hash="notes";else render();setTimeout(()=>$("noteTitle").focus(),50)};
+$("noteList").onclick=e=>{const b=e.target.closest(".nitem");if(!b)return;noteSel=b.dataset.id;noteDelArm=false;$("noteEd").dataset.id="";renderNotes()};
+$("noteSearch").oninput=()=>renderNotes();
+$("noteTitle").oninput=noteEdit;$("noteBody").oninput=noteEdit;
+$("noteBack").onclick=()=>{noteSel=null;$("notesWrap").classList.remove("editing");$("noteEd").hidden=true;renderNotes()};
+$("notePin").onclick=()=>{const n=S.notes.find(x=>x.id===noteSel);if(!n)return;S.notes=S.notes.map(x=>x.id===noteSel?{...x,pinned:!x.pinned}:x);save();renderNotes()};
+$("noteDel").onclick=()=>{if(!noteDelArm){noteDelArm=true;$("noteDel").textContent="Tap again to delete";setTimeout(()=>{noteDelArm=false;if($("noteDel"))$("noteDel").textContent="Delete"},3000);return}
+  noteDelArm=false;S.notes=S.notes.filter(x=>x.id!==noteSel);noteSel=null;$("noteEd").dataset.id="";save();renderNotes()};
+
 /* ---------- Routing ---------- */
-const VIEWS={week:renderWeekCal,academics:renderAcademics,coaches:renderCoaches,streaks:renderStreaks,review:renderReview,settings:()=>{renderSwatches();fillGoals();try{renderSync()}catch(e){}},history:renderHistory,study:renderStudy,sleep:renderSleep,training:renderTraining,chores:renderChores,plan:renderPlan,water:renderWater};
+const VIEWS={notes:renderNotes,week:renderWeekCal,academics:renderAcademics,coaches:renderCoaches,streaks:renderStreaks,review:renderReview,settings:()=>{renderSwatches();fillGoals();try{renderSync()}catch(e){}},history:renderHistory,study:renderStudy,sleep:renderSleep,training:renderTraining,chores:renderChores,plan:renderPlan,water:renderWater};
 function render(){applyTheme();renderSubjects();let h=location.hash.slice(1);if(h.startsWith("coach-")){coachSel=h.slice(6);h="coaches"}const v=VIEWS[h]?h:h.startsWith("habit-")?"custom":"home";
   document.querySelectorAll("#side a").forEach(a=>a.classList.toggle("on",a.dataset.nav===v));
   document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+v);
@@ -1686,13 +1753,13 @@ snapshot();connect();
 
 /* ---------- Backup ---------- */
 $("exportBtn").onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});
-  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="lock-in-backup-"+today()+".json";
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="me-backup-"+today()+".json";
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   $("backupMsg").textContent="Backup downloaded. Keep it somewhere safe, e.g. your cloud drive."};
 $("importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
   r.onload=()=>{try{const d=JSON.parse(r.result);if(d.v!==2||!d.days||!d.habits)throw 0;
     S=Object.assign(S,d);save();render();$("backupMsg").textContent="Backup restored."}
-    catch(err){$("backupMsg").textContent="That file isn't a Lock In backup. Choose a file named lock-in-backup-….json."}
+    catch(err){$("backupMsg").textContent="That file isn't a backup from this app. Choose a file named me-backup-….json (or an older lock-in-backup-….json)."}
     e.target.value=""};r.readAsText(f)};
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
