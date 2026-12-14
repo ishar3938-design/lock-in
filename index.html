@@ -210,14 +210,129 @@ details.set summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-to
 #trWork .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
 #wkTable td,#wkTable th{padding:6px 4px}
 @media (prefers-reduced-motion:reduce){.prog{transition:none}}
+
+/* ===== Lock In 2.0: glass theme + sidebar (colours come from the chosen scheme, set in JS) ===== */
+html{background:var(--bg)}
+body{background:var(--glowbg,var(--bg));background-attachment:fixed;min-height:100vh}
+.panel,.habit,.dcard,.side{background:var(--surface);border:1px solid var(--line);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.panel{border-radius:20px}.habit{border-radius:16px}
+.btn,.primary{color:var(--on-accent,#fff)}
+.btn:not(.soft),.primary{background:linear-gradient(135deg,var(--accent),var(--accent2,var(--accent)))}
+input[type=text],input[type=number],input[type=time],input[type=url],input[type=date],input[type=email],input[type=password],select,textarea{border:1px solid var(--line);background:var(--field,var(--bg));color:var(--ink);border-radius:10px;padding:8px 10px;width:100%;min-width:0;font:inherit}
+textarea{resize:vertical;min-height:90px}
+/* sidebar / tab bar */
+.side{position:fixed;z-index:30;display:flex;gap:2px}
+.side a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.92rem;white-space:nowrap}
+.side a svg{flex:none}
+.side a:hover{color:var(--ink)}
+.side a.on{color:var(--ink);background:linear-gradient(90deg,var(--accent-soft),transparent)}
+.side .brand{display:flex;align-items:center;gap:10px;padding:6px 10px 14px;font-family:var(--display);font-weight:800;font-size:1.15rem;color:var(--ink)}
+.side .brand i{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:block}
+.side .sec{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:12px 12px 4px;opacity:.8}
+@media (min-width:960px){
+  body{padding-left:calc(248px + max(16px,env(safe-area-inset-left,0px)))}
+  .side{top:16px;bottom:16px;left:max(16px,env(safe-area-inset-left,0px));width:216px;flex-direction:column;padding:14px;border-radius:24px;overflow-y:auto}
+  .view>.back[href="#"]{display:none}
+}
+@media (max-width:959px){
+  body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .side{left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:20px;overflow-x:auto;scrollbar-width:none}
+  .side::-webkit-scrollbar{display:none}
+  .side .brand,.side .sec{display:none}
+  .side a{flex-direction:column;gap:3px;font-size:.68rem;padding:7px 10px;min-width:62px}
+  .side a.on{background:var(--accent-soft)}
+}
+#v-home{max-width:1040px}
+/* dashboard */
+.greet .date{display:block}
+.dash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (min-width:1200px){.dash{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:560px){.dash{grid-template-columns:1fr}}
+.dcard{border-radius:20px;padding:16px;display:grid;gap:6px;text-decoration:none;color:var(--ink);min-width:0;transition:transform .15s}
+.dcard:hover{transform:translateY(-2px)}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}
+.coachchip{font-size:.72rem;font-weight:700;color:var(--on-accent,#fff);background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:999px;padding:3px 10px;text-decoration:none;white-space:nowrap}
+.dbig{font-family:var(--display);font-size:2.1rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.dbig span{font-family:var(--body);font-size:.85rem;font-weight:500;color:var(--muted);margin-left:4px}
+.gbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.gbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent2),var(--accent))}
+.dsub{font-size:.82rem;color:var(--muted)}
+.sts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.st{border-radius:14px;padding:10px 12px;background:var(--accent-soft);display:grid;gap:2px;text-decoration:none;color:var(--ink)}
+.st b{font-family:var(--display);font-size:1.6rem;color:var(--accent);line-height:1.1}
+.st small{color:var(--muted);font-size:.78rem}
+.hm{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,10px);grid-auto-columns:10px;gap:3px;overflow-x:auto;padding-bottom:4px}
+.hm i{border-radius:2px;background:var(--line)}
+.hm i.l1{background:color-mix(in srgb,var(--accent) 30%,var(--line))}.hm i.l2{background:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.hm i.l3{background:color-mix(in srgb,var(--accent) 80%,var(--line))}.hm i.l4{background:var(--accent)}
+.hm i.fu{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.goals li{margin:4px 0}
+.h2row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+/* medals */
+.medals{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.medal{font-size:.68rem;font-weight:700;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted)}
+.medal.got{border-color:transparent;color:var(--on-accent,#fff);background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.srec{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap}
+.srec:last-child{border-bottom:0}
+.srec b.n{font-family:var(--display);font-size:1.4rem;color:var(--accent)}
+/* week calendar */
+.weekcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.weekcal{grid-template-columns:1fr}}
+.wday{border-radius:16px;padding:10px;background:var(--surface);border:1px solid var(--line);min-height:120px;display:grid;align-content:start;gap:6px;min-width:0}
+.wday.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.wday h3{margin:0;font-size:.85rem;font-weight:600;color:var(--muted)}.wday h3 b{color:var(--ink);font-size:1.1rem;margin-left:4px}
+.wi{font-size:.8rem;border-radius:10px;padding:6px 8px;background:var(--accent-soft);overflow-wrap:anywhere}
+.wi.dl{background:color-mix(in srgb,#ff6b81 22%,transparent)}
+.wi.mut{background:transparent;color:var(--muted);padding:2px 8px}
+.wi a{color:var(--accent);font-weight:600;text-decoration:none;font-size:.75rem}
+.wi .x{float:right;border:0;background:none;color:var(--muted);padding:0 2px}
+/* academics */
+.gtab{width:100%;border-collapse:collapse;font-size:.88rem}
+.gtab td,.gtab th{padding:7px 4px;text-align:left;border-bottom:1px solid var(--line)}
+.gtab th{font-weight:500;color:var(--muted);font-size:.78rem}
+.gnum{font-family:var(--display);font-weight:800;font-size:1.1rem}
+.up{color:#4ADE80}.down{color:#FF7A8A}
+.plrow{display:grid;grid-template-columns:7em 1fr 4.5em;gap:8px;align-items:center;margin:8px 0;font-size:.88rem}
+.plrow input{padding:4px 6px}
+/* coaches */
+.coachpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.cpick{border-radius:18px;padding:14px;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;gap:4px}
+.cpick b{font-size:1rem}.cpick small{color:var(--muted)}
+.cpick.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.tips{margin:0;padding-left:20px;display:grid;gap:6px}
+.chat{display:grid;gap:8px;margin:14px 0;max-height:420px;overflow-y:auto}
+.msg{border-radius:14px;padding:9px 12px;max-width:85%;white-space:pre-wrap;font-size:.92rem}
+.msg.me{justify-self:end;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent,#fff)}
+.msg.ai{justify-self:start;background:var(--accent-soft)}
+/* settings: theme swatches */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.sw{border:2px solid transparent;border-radius:14px;padding:0;overflow:hidden;background:none;text-align:left;color:var(--ink)}
+.sw div{height:52px}
+.sw span{display:block;font-size:.78rem;padding:6px 8px;background:var(--surface)}
+.sw.on{border-color:var(--accent)}
 </style>
 </head>
 <body>
+<nav class="side" id="side" aria-label="Main">
+  <div class="brand"><i></i>Lock In</div>
+  <a href="#" data-nav="home"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Today</span></a>
+  <a href="#week" data-nav="week"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>My week</span></a>
+  <a href="#academics" data-nav="academics"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><span>Academics</span></a>
+  <a href="#coaches" data-nav="coaches"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 1 1-3-6.2"/><path d="M21 4v5h-5"/><circle cx="12" cy="12" r="2"/></svg><span>Coaches</span></a>
+  <a href="#streaks" data-nav="streaks"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 2 1 3 3 3 3s1-4 0-7z"/></svg><span>Streaks</span></a>
+  <div class="sec">Track</div>
+  <a href="#study" data-nav="study"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span>Study</span></a>
+  <a href="#water" data-nav="water"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg><span>Food & water</span></a>
+  <a href="#training" data-nav="training"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg><span>Training</span></a>
+  <a href="#sleep" data-nav="sleep"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></svg><span>Sleep</span></a>
+  <a href="#chores" data-nav="chores"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/></svg><span>Chores</span></a>
+  <a href="#settings" data-nav="settings"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 10h.1a2 2 0 1 1 0 4z"/></svg><span>Settings</span></a>
+</nav>
 
 
 <!-- HOME -->
 <section class="view" id="v-home">
-  <header><h1>Lock In</h1><span class="date" id="date"></span></header>
+  <header class="greet"><div><span class="date" id="date"></span><h1 id="greet">Lock In</h1></div></header>
   <div class="summary">
     <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="prog" id="homeRing" cx="60" cy="60" r="52" style="stroke:var(--rest)"/></svg><b id="homeCount">0/6</b></div>
     <p><strong id="homeMsg">Let's get going</strong><span id="homeStreak"></span></p>
@@ -225,7 +340,12 @@ details.set summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-to
   <a class="chip" id="chip" href="#study" hidden></a>
   <a class="chip" id="reviewChip" href="#review" hidden>Your week in review is ready ›</a>
   <div class="dls" id="homeDl"></div>
+  <div class="dash" id="dash"></div>
+  <section class="panel"><h2 class="h2row">Streaks <a class="back" href="#streaks">All streaks &amp; medals ›</a></h2><div class="sts" id="dashStreaks"></div></section>
+  <section class="panel" id="goalsPanel"><h2 class="h2row"><span id="goalsTitle">My goals</span> <a class="back" href="#settings">Edit ›</a></h2><ul class="goals" id="goalsList"></ul></section>
+  <h2 style="margin:4px 0 -8px">Daily checklist</h2>
   <ul class="habits" id="habits"></ul>
+  <section class="panel"><h2 class="h2row"><span id="heatTitle">This year</span> <a class="back" href="#history">Full history ›</a></h2><div class="hm" id="dashHeat"></div><p class="hint">Stronger colour means more habits done that day.</p></section>
   <section class="panel">
     <h2 style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">Last 7 days <span style="display:flex;gap:14px"><a class="back" href="#review">Weekly review ›</a><a class="back" href="#history">Full history ›</a></span></h2>
     <div class="week" id="week"></div>
@@ -251,6 +371,30 @@ details.set summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-to
 <section class="view" id="v-settings" hidden style="max-width:640px">
   <a class="back" href="#">← Today</a>
   <h1>Settings</h1>
+  <section class="panel">
+    <h2>Colour scheme</h2>
+    <div class="swatches" id="swatches"></div>
+  </section>
+  <section class="panel">
+    <h2>My goals</h2>
+    <form id="goalForm" class="calc">
+      <label class="field"><span class="label">Your name</span><input type="text" id="gName2" placeholder="Iraj"></label>
+      <label class="field"><span class="label">IB average target</span><input type="number" id="gIb" min="1" max="7" step="0.1"></label>
+      <label class="field"><span class="label">Training days a week</span><input type="number" id="gTrain" min="1" max="7"></label>
+      <label class="field wide"><span class="label">My goals for the year (one per line)</span><textarea id="gText" placeholder="Average 6.5 in IB finals&#10;Bench 80 kg&#10;Save $3,000"></textarea></label>
+      <button class="btn wide" type="submit">Save goals</button>
+    </form>
+    <p class="hint" id="goalMsg">Your goals show on the home screen, and the AI coaches use them.</p>
+  </section>
+  <section class="panel">
+    <h2>AI coaches</h2>
+    <form id="aiForm" class="row">
+      <label class="field" style="flex-basis:100%"><span class="label">Claude API key (optional)</span><input type="password" id="aiKey" autocomplete="off" placeholder="sk-ant-…"></label>
+      <label class="field"><span class="label">Model</span><input type="text" id="aiModel" placeholder="claude-haiku-5-5"></label>
+      <button class="btn soft" type="submit">Save</button>
+    </form>
+    <p class="hint" id="aiMsg">Without a key, coaches give free tips from your own data. With a key they can answer any question. The key is stored only on this device and is never synced.</p>
+  </section>
   <section class="panel">
     <h2>Account &amp; sync</h2>
     <div id="syncOn" class="row" hidden>
@@ -640,6 +784,105 @@ details.set summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-to
   <section class="panel"><h2>Study by subject</h2><div class="subj" id="rvSubj" style="margin:0"></div></section>
 </section>
 
+<!-- MY WEEK -->
+<section class="view" id="v-week" hidden>
+  <a class="back" href="#">← Today</a>
+  <div class="row" style="align-items:center"><h1 style="flex:1 1 auto">My week</h1>
+    <div class="yearnav"><button class="ghost" id="wkPrev" type="button" aria-label="Previous week">‹</button><b id="wkRange"></b><button class="ghost" id="wkNext" type="button" aria-label="Next week">›</button></div></div>
+  <section class="panel">
+    <form class="row" id="evForm">
+      <label class="field" style="flex:2 1 200px"><span class="label">Event</span><input type="text" id="evTitle" placeholder="e.g. Domino's shift, Chem mock, Gym with mates"></label>
+      <label class="field" style="flex:0 0 150px"><span class="label">Date</span><input type="date" id="evDate"></label>
+      <label class="field" style="flex:0 0 110px"><span class="label">Start</span><input type="time" id="evTime"></label>
+      <label class="field" style="flex:0 0 110px"><span class="label">End</span><input type="time" id="evEnd"></label>
+      <button class="btn" type="submit">Add</button>
+    </form>
+  </section>
+  <div class="weekcal" id="weekCal"></div>
+  <p class="hint">Your events, deadlines, plans, training and study all show here. Tap "+ Google Calendar" on an event to copy it to Google Calendar.</p>
+</section>
+
+<!-- ACADEMICS -->
+<section class="view" id="v-academics" hidden>
+  <a class="back" href="#">← Today</a>
+  <h1>Academics</h1>
+  <div class="grid2">
+    <section class="panel">
+      <h2 class="h2row">Grades <span class="dsub" id="avgTxt"></span></h2>
+      <div class="week" id="gradeTable"></div>
+      <form class="row" id="grForm" style="margin-top:12px">
+        <label class="field" style="flex:1 1 130px"><span class="label">Subject</span><select id="grSubj"></select></label>
+        <label class="field" style="flex:0 0 80px"><span class="label">Grade</span><input type="number" id="grVal" min="1" max="7" step="1"></label>
+        <label class="field" style="flex:1 1 120px"><span class="label">Type</span><select id="grType"><option>Test</option><option>Mock exam</option><option>Assignment</option><option>Report</option><option>Final</option></select></label>
+        <label class="field" style="flex:0 0 150px"><span class="label">Date</span><input type="date" id="grDate"></label>
+        <button class="btn soft" type="submit">Add</button>
+      </form>
+      <ul class="list" id="grList"></ul>
+    </section>
+    <section class="panel">
+      <h2>This week's study plan</h2>
+      <div id="planRows"></div>
+      <p class="hint">Set your planned hours per subject. Bars fill from focus sessions on the Study timer.</p>
+    </section>
+    <section class="panel">
+      <h2 class="h2row">Countdowns <a class="back" href="#study">Add or edit ›</a></h2>
+      <ul class="list" id="acDl"></ul>
+    </section>
+    <section class="panel">
+      <h2>Topic checklist</h2>
+      <form class="row" id="tpForm">
+        <label class="field" style="flex:1 1 130px"><span class="label">Subject</span><select id="tpSubj"></select></label>
+        <label class="field" style="flex:2 1 180px"><span class="label">Topic</span><input type="text" id="tpName" placeholder="e.g. Redox, Probability, Preterite tense"></label>
+        <button class="btn soft" type="submit">Add</button>
+      </form>
+      <div id="tpBars" style="margin-top:12px"></div>
+      <ul class="list" id="tpList"></ul>
+    </section>
+  </div>
+</section>
+
+<!-- COACHES -->
+<section class="view" id="v-coaches" hidden>
+  <a class="back" href="#">← Today</a>
+  <h1>AI coaches</h1>
+  <div class="coachpick" id="coachPick"></div>
+  <section class="panel">
+    <h2 id="coachName">Coach</h2>
+    <ul class="tips" id="coachTips"></ul>
+    <div class="chat" id="chatLog" aria-live="polite"></div>
+    <form class="row" id="chatForm">
+      <input type="text" id="chatIn" placeholder="Ask your coach anything…" aria-label="Message">
+      <button class="btn" type="submit">Send</button>
+    </form>
+    <p class="hint" id="coachMode"></p>
+  </section>
+</section>
+
+<!-- STREAKS -->
+<section class="view" id="v-streaks" hidden>
+  <a class="back" href="#">← Today</a>
+  <h1>Streaks &amp; medals</h1>
+  <div class="grid2">
+    <section class="panel">
+      <h2>Challenges</h2>
+      <form class="row" id="nxForm">
+        <input type="text" id="nxName" placeholder="e.g. No junk food, No energy drinks, No social media" aria-label="New challenge">
+        <button class="btn soft" type="submit">Start</button>
+      </form>
+      <div id="nxList"></div>
+      <p class="hint">Tap "I slipped" to restart a challenge. Your best run is kept.</p>
+    </section>
+    <section class="panel">
+      <h2>Habit streaks</h2>
+      <div id="hsList"></div>
+    </section>
+    <section class="panel" style="grid-column:1/-1">
+      <h2>Personal records</h2>
+      <div id="records"></div>
+    </section>
+  </div>
+</section>
+
 <!-- CUSTOM HABIT -->
 <section class="view" id="v-custom" hidden style="max-width:640px">
   <a class="back" href="#">← Today</a>
@@ -672,7 +915,7 @@ let S={v:2,days:{},
     {id:"training",name:"Training",kind:"training"},{id:"chores",name:"Chores",kind:"chores"},
     {id:"plan",name:"Plan tomorrow",kind:"plan"},{id:"water",name:"Water & meals",kind:"water"}],
   chores:[{id:"c1",text:"Make bed / tidy room"},{id:"c2",text:"Dishes / kitchen"},{id:"c3",text:"Laundry"},{id:"c4",text:"Cooking"}],
-  tasks:[],playlist:[],mins:{focus:25,short:5,long:15},subject:"Chemistry",subjects:SUBJECTS.slice(),bottleL:1,bottleGoal:3,profile:null,fdcKey:"",recentFoods:[],savedMeals:[],deadlines:[],wakeTarget:"06:30"};
+  tasks:[],playlist:[],mins:{focus:25,short:5,long:15},subject:"Chemistry",subjects:SUBJECTS.slice(),bottleL:1,bottleGoal:3,profile:null,fdcKey:"",recentFoods:[],savedMeals:[],deadlines:[],wakeTarget:"06:30",theme:"plum",events:[],grades:[],studyPlan:{},topics:{},noStreaks:[],goals:{name:"",ibAvg:6.5,trainDays:4,text:""}};
 try{const d=JSON.parse(localStorage.getItem(KEY));
   if(d&&d.v===2)S=Object.assign(S,d);
   else if(d){ // carry over version 1 data
@@ -684,7 +927,7 @@ const day=k=>{const r=S.days[k]||(S.days[k]=blank());const b=blank();for(const f
 const peek=k=>S.days[k]||{};
 const localSave=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 /* change stamps so two devices can merge day by day */
-const TOP=["habits","chores","tasks","playlist","mins","subject","subjects","bottleL","bottleGoal","profile","fdcKey","recentFoods","savedMeals","deadlines","wakeTarget"];
+const TOP=["habits","chores","tasks","playlist","mins","subject","subjects","bottleL","bottleGoal","profile","fdcKey","recentFoods","savedMeals","deadlines","wakeTarget","theme","events","grades","studyPlan","topics","noStreaks","goals"];
 const topJSON=()=>JSON.stringify(TOP.map(f=>S[f]));
 const dayJSON=d=>{const {_t,...r}=d;return JSON.stringify(r)};
 let prev={top:"",days:{}};
@@ -1152,11 +1395,231 @@ function renderCustom(){const h=S.habits.find(x=>"habit-"+x.id===location.hash.s
 $("cDel").onclick=()=>{const b=$("cDel");if(!b.classList.contains("armed")){b.classList.add("armed");b.textContent="Tap again to delete";return}
   S.habits=S.habits.filter(x=>x!==cur);save();location.hash=""};
 
+/* ================= Lock In 2.0 ================= */
+/* ---------- Colour schemes ---------- */
+const SCHEMES={
+  plum:{name:"Pink-purple",bg:"#140A16",glow:"#3A1838",a:"#F39BCB",b:"#B57BFF"},
+  lockin:{name:"Purple-blue",bg:"#0B0A1C",glow:"#1F1850",a:"#A08CFF",b:"#5B7CFF"},
+  lavender:{name:"Lavender",bg:"#100D1A",glow:"#2A2140",a:"#C9B6FF",b:"#9F8BFF"},
+  cyber:{name:"Cyber",bg:"#07070F",glow:"#1A0F3A",a:"#00E5FF",b:"#FF2BD6"},
+  ocean:{name:"Ocean",bg:"#04101C",glow:"#0B2E52",a:"#5EB8FF",b:"#3B6CFF"},
+  teal:{name:"Navy & teal",bg:"#050D18",glow:"#0C2238",a:"#3DD9C9",b:"#2E8BE6"},
+  emerald:{name:"Emerald",bg:"#06110C",glow:"#0E2A1C",a:"#5EE6A0",b:"#2FB67A"},
+  matcha:{name:"Matcha",bg:"#0C100A",glow:"#1F2A17",a:"#B7D98A",b:"#7FB069"},
+  gold:{name:"Black & gold",bg:"#0A0908",glow:"#2A2210",a:"#E8B74A",b:"#C98A2B"},
+  coffee:{name:"Coffee",bg:"#100C09",glow:"#2B2018",a:"#D4A373",b:"#A9744F"},
+  sunset:{name:"Sunset",bg:"#140A07",glow:"#3A1A0E",a:"#FF9F5A",b:"#FF5E7E"},
+  rosegold:{name:"Rose gold",bg:"#120C0C",glow:"#33201E",a:"#F2B8A2",b:"#E0848A"},
+  crimson:{name:"Crimson",bg:"#12070A",glow:"#3A0F18",a:"#FF6B81",b:"#E11D48"},
+  mono:{name:"Monochrome",bg:"#0A0A0A",glow:"#252525",a:"#F2F2F2",b:"#8A8A8A"},
+  cloud:{name:"Cloud (light)",bg:"#F3F0FA",glow:"#E2D9FF",a:"#7C5CFF",b:"#E879B9",light:1},
+  peach:{name:"Peach (light)",bg:"#FBF3EE",glow:"#FFD9C7",a:"#E2683C",b:"#E0709A",light:1},
+  mint:{name:"Mint (light)",bg:"#EFF8F4",glow:"#C9F0DE",a:"#14A37F",b:"#3B82F6",light:1}
+};
+const hexRgb=h=>{h=h.replace("#","");return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
+const rgba=(h,a)=>`rgba(${hexRgb(h).join(",")},${a})`;
+const mixHex=(a,b,t)=>{const x=hexRgb(a),y=hexRgb(b);return"#"+x.map((v,i)=>Math.round(v*(1-t)+y[i]*t).toString(16).padStart(2,"0")).join("")};
+const lum=h=>{const [r,g,b]=hexRgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
+let themeApplied="";
+function applyTheme(){const k=SCHEMES[S.theme]?S.theme:"plum";if(themeApplied===k)return;themeApplied=k;const c=SCHEMES[k],L=!!c.light,st=document.documentElement.style;
+  const v={"--bg":c.bg,"--surface":L?"rgba(255,255,255,.72)":rgba(c.a,.075),"--line":rgba(c.a,L?.22:.18),
+    "--ink":L?mixHex("#15121F",c.a,.08):mixHex("#FFFFFF",c.a,.07),"--muted":L?mixHex("#625D73",c.a,.18):mixHex("#ABA6B8",c.a,.22),
+    "--accent":c.a,"--accent2":c.b,"--accent-soft":rgba(c.a,L?.14:.16),"--rest":c.a,"--rest-soft":rgba(c.a,.16),"--glow":rgba(c.a,.18),
+    "--field":L?"rgba(255,255,255,.85)":"rgba(0,0,0,.22)","--on-accent":lum(c.a)>.45?"#120F18":"#FFFFFF",
+    "--glowbg":`radial-gradient(900px 600px at 85% -10%,${c.glow},transparent 70%),radial-gradient(700px 500px at -5% 105%,${rgba(c.b,L?.18:.14)},transparent 70%),${c.bg}`};
+  for(const x in v)st.setProperty(x,v[x]);st.colorScheme=L?"light":"dark";
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=c.bg}
+function renderSwatches(){$("swatches").innerHTML=Object.entries(SCHEMES).map(([k,c])=>`<button type="button" class="sw${(S.theme||"plum")===k?" on":""}" data-k="${k}" aria-pressed="${(S.theme||"plum")===k}"><div style="background:radial-gradient(80px 50px at 80% 0%,${c.glow},transparent),linear-gradient(135deg,${c.bg} 40%,${c.bg}),${c.bg};position:relative"><i style="position:absolute;left:10px;bottom:10px;width:46px;height:10px;border-radius:5px;background:linear-gradient(90deg,${c.b},${c.a})"></i></div><span>${esc(c.name)}</span></button>`).join("")}
+$("swatches").onclick=e=>{const b=e.target.closest(".sw");if(!b)return;S.theme=b.dataset.k;save();render()};
+
+/* ---------- Goals & AI settings ---------- */
+const G=()=>Object.assign({name:"",ibAvg:6.5,trainDays:4,text:""},S.goals||{});
+const AIK="lockin-ai";let aiCfg={};try{aiCfg=JSON.parse(localStorage.getItem(AIK))||{}}catch(e){}
+function fillGoals(){const g=G();if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#goalForm"))return;
+  $("gName2").value=g.name||"";$("gIb").value=g.ibAvg;$("gTrain").value=g.trainDays;$("gText").value=g.text||"";
+  $("aiKey").value=aiCfg.key||"";$("aiModel").value=aiCfg.model||""}
+$("goalForm").onsubmit=e=>{e.preventDefault();S.goals={name:$("gName2").value.trim(),ibAvg:Math.min(7,Math.max(1,parseFloat($("gIb").value)||6.5)),trainDays:Math.min(7,Math.max(1,parseInt($("gTrain").value)||4)),text:$("gText").value.trim()};
+  save();render();$("goalMsg").textContent="Saved. Your goals show on the home screen."};
+$("aiForm").onsubmit=e=>{e.preventDefault();aiCfg={key:$("aiKey").value.trim(),model:$("aiModel").value.trim()};try{localStorage.setItem(AIK,JSON.stringify(aiCfg))}catch(x){}
+  $("aiMsg").textContent=aiCfg.key?"Saved on this device. Your coaches can now answer any question.":"Key removed. Coaches will give free tips from your data."};
+
+/* ---------- shared stats ---------- */
+const habitBy=kind=>S.habits.find(h=>h.kind===kind)||{};
+function weekDays(off){const mk=shift(monday(today()),7*(off||0));return [0,1,2,3,4,5,6].map(i=>shift(mk,i))}
+const trainedThisWeek=()=>weekDays(0).filter(k=>k<=today()&&(peek(k).train||[]).length).length;
+function bestRun(test){const ks=Object.keys(S.days).sort();if(!ks.length)return 0;let k=ks[0],run=0,best=0,t=today(),guard=0;
+  while(k<=t&&guard++<4000){if(test(k)){run++;if(run>best)best=run}else run=0;k=shift(k,1)}return best}
+const MEDALS=[[3,"3 days"],[7,"1 week"],[14,"2 weeks"],[30,"1 month"],[60,"2 months"],[100,"100 days"],[365,"1 year"]];
+const medalRow=best=>`<div class="medals">${MEDALS.map(([n,l])=>`<span class="medal${best>=n?" got":""}" title="${l}">${l}</span>`).join("")}</div>`;
+const nextMedal=cur=>{const m=MEDALS.find(([n])=>cur<n);return m?`${m[0]-cur} day${m[0]-cur===1?"":"s"} to the ${m[1]} medal`:"Every medal earned"};
+const daysSince=k=>Math.max(0,-daysTo(k));
+function latestPR(){let best=null;for(const k of Object.keys(S.days).sort().reverse()){const pr=(S.days[k].train||[]).find(x=>x.pr);if(pr){best=pr;break}}return best}
+
+/* ---------- Today dashboard ---------- */
+function renderDash(){const g=G(),h=new Date().getHours(),r=peek(today());
+  $("greet").textContent=`Good ${h<12?"morning":h<18?"afternoon":"evening"}${g.name?", "+g.name:""}`;
+  const sl=r.sleep,t=kcalTarget(),e=Math.round(eaten(r)),pt=protTarget(),pe=Math.round(eatenP(r)),b=r.bottles||0,tw=trainedThisWeek(),sm=(r.study&&r.study.min)||0;
+  const nd=(S.deadlines||[]).filter(d=>daysTo(d.date)>=0).sort((a,b)=>a.date<b.date?-1:1)[0],pr=latestPR();
+  const card=(href,title,coach,big,unit,pct,sub)=>`<div class="dcard"><div class="dtop"><a href="#${href}" style="color:inherit;text-decoration:none">${title}</a><a class="coachchip" href="#coach-${coach}">${coach==="study"?"AI tutor":"AI coach"}</a></div><a href="#${href}" style="color:inherit;text-decoration:none;display:grid;gap:6px"><div class="dbig">${big}<span>${unit}</span></div><div class="gbar"><i style="width:${Math.max(0,Math.min(100,pct))}%"></i></div><div class="dsub">${sub}</div></a></div>`;
+  $("dash").innerHTML=
+    card("sleep","Sleep","sleep",sl?r1(sl.h):"–",sl?"h last night":"not logged",sl?sl.h/8*100:0,`Bed by ${bedtime()} tonight`)+
+    card("water","Food &amp; water","food",fmtB(b),`/${fmtB(S.bottleGoal)} bottles`,b/S.bottleGoal*100,t?`${e.toLocaleString()} / ${t.toLocaleString()} kcal${pt?` · ${pe}/${pt} g protein`:""}`:"Set a calorie target in Training")+
+    card("training","Training","fitness",tw,`/${g.trainDays} this week`,tw/g.trainDays*100,pr?`Latest PR: ${esc(pr.name)} ${pr.kg} kg × ${pr.reps}`:"Log a session to start tracking PRs")+
+    card("academics","Academics","study",r1(sm/60),"/2 h deep study",sm/120*100,nd?`${esc(nd.name)} ${dueTxt(daysTo(nd.date))}`:"Add deadlines on the Study page");
+  /* streak strip */
+  const items=[...(S.noStreaks||[]).map(x=>({n:daysSince(x.start),l:x.name})),...S.habits.map(hb=>({n:streak(d=>isDone(hb,d)),l:hb.name}))].filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,4);
+  $("dashStreaks").innerHTML=items.length?items.map(x=>`<a class="st" href="#streaks"><b>${x.n}</b><small>day${x.n===1?"":"s"} · ${esc(x.l)}</small></a>`).join(""):'<p class="empty" style="margin:0;grid-column:1/-1">Tick off habits or start a challenge to build streaks.</p>';
+  /* goals */
+  const lines=(g.text||"").split("\n").map(x=>x.trim()).filter(Boolean);
+  $("goalsTitle").textContent=`My ${new Date().getFullYear()+(new Date().getMonth()===11?1:0)} goals`;
+  $("goalsList").innerHTML=lines.length?lines.map(x=>`<li>${esc(x)}</li>`).join(""):'<li class="empty" style="list-style:none;margin-left:-40px">Add your goals in Settings. They show here and the AI coaches use them.</li>';
+  /* year heatmap */
+  const y=new Date().getFullYear(),start=new Date(y,0,1),off=(start.getDay()+6)%7,tk=today(),first=Object.keys(S.days).sort()[0]||tk;let cells="";
+  for(let i=0;i<off;i++)cells+='<i style="visibility:hidden"></i>';
+  for(let d=new Date(start);d.getFullYear()===y;d.setDate(d.getDate()+1)){const k=dayKey(d);
+    if(k>tk||k<first){cells+=`<i class="fu" title="${k}"></i>`;continue}const v=hVal(k,"all");cells+=`<i class="l${Math.ceil(v*4)}" title="${k}: ${Math.round(v*100)}%"></i>`}
+  $("heatTitle").textContent=`${y} so far`;$("dashHeat").innerHTML=cells}
+
+/* ---------- My week ---------- */
+let weekOff=0;
+const gcal=ev=>{const d=ev.date.replace(/-/g,""),t=(ev.time||"09:00").replace(":","")+"00",en=(ev.end||"").replace(":","");
+  let endT=en?en+"00":null;if(!endT){const [hh,mm]=(ev.time||"09:00").split(":").map(Number);endT=String((hh+1)%24).padStart(2,"0")+String(mm).padStart(2,"0")+"00"}
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title)}&dates=${ev.time?d+"T"+t+"/"+d+"T"+endT:d+"/"+d}`};
+function renderWeekCal(){const ks=weekDays(weekOff),tk=today();
+  $("wkRange").textContent=`${wkLabel(ks[0])} – ${wkLabel(ks[6])}`;if(!$("evDate").value)$("evDate").value=tk;
+  $("weekCal").innerHTML=ks.map(k=>{const r=peek(k),[yy,mm,dd]=k.split("-").map(Number),dt=new Date(yy,mm-1,dd);
+    const evs=(S.events||[]).filter(x=>x.date===k).sort((a,b)=>(a.time||"")<(b.time||"")?-1:1);
+    const dls=(S.deadlines||[]).filter(x=>x.date===k),plans=(r.plan||[]),tr=(r.train||[]),sm=(r.study&&r.study.min)||0;
+    let h=evs.map(x=>`<div class="wi" data-id="${x.id}"><button class="x" aria-label="Delete event">×</button>${x.time?`<b>${x.time}${x.end?"–"+x.end:""}</b> `:""}${esc(x.title)}<br><a href="${gcal(x)}" target="_blank" rel="noopener">+ Google Calendar</a></div>`).join("");
+    h+=dls.map(x=>`<div class="wi dl">Due: ${esc(x.name)}</div>`).join("");
+    h+=plans.map(x=>`<div class="wi mut">${x.done?"✓":"○"} ${esc(x.text)}</div>`).join("");
+    if(tr.length)h+=`<div class="wi mut">Trained · ${tr.length} logged</div>`;
+    if(sm)h+=`<div class="wi mut">Studied ${r1(sm/60)} h</div>`;
+    return `<div class="wday${k===tk?" today":""}"><h3>${dt.toLocaleDateString(undefined,{weekday:"short"})}<b>${dd}</b></h3>${h||'<div class="wi mut">Free</div>'}</div>`}).join("")}
+$("wkPrev").onclick=()=>{weekOff--;renderWeekCal()};$("wkNext").onclick=()=>{weekOff++;renderWeekCal()};
+$("evForm").onsubmit=e=>{e.preventDefault();const t=$("evTitle").value.trim(),d=$("evDate").value;if(!t){$("evTitle").focus();return}if(!d){$("evDate").focus();return}
+  S.events=[...(S.events||[]),{id:uid(),title:t,date:d,time:$("evTime").value,end:$("evEnd").value}];$("evTitle").value=$("evTime").value=$("evEnd").value="";save();render()};
+$("weekCal").onclick=e=>{if(!e.target.matches(".x"))return;const id=e.target.closest(".wi").dataset.id;S.events=S.events.filter(x=>x.id!==id);save();render()};
+
+/* ---------- Academics ---------- */
+const gradeSubjects=()=>S.subjects.filter(x=>!/^(tok|other)$/i.test(x.trim()));
+function latestGrades(){const out={};(S.grades||[]).slice().sort((a,b)=>a.date<b.date?-1:1).forEach(g=>{(out[g.subject]=out[g.subject]||[]).push(g)});return out}
+function ibAverage(){const L=latestGrades(),v=gradeSubjects().map(s=>L[s]&&L[s][L[s].length-1].grade).filter(Boolean);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
+function renderAcademics(){const g=G(),L=latestGrades(),subs=gradeSubjects();
+  const opt=a=>a.map(x=>`<option>${esc(x)}</option>`).join("");
+  const keep=(id,list)=>{const v=$(id).value;$(id).innerHTML=opt(list);if(list.includes(v))$(id).value=v};keep("grSubj",subs);keep("tpSubj",subs);
+  if(!$("grDate").value)$("grDate").value=today();
+  const avg=ibAverage();$("avgTxt").innerHTML=avg?`Average <b class="gnum">${r1(avg)}</b> · target ${g.ibAvg}`:`Target average ${g.ibAvg}`;
+  $("gradeTable").innerHTML=`<table class="gtab"><tr><th>Subject</th><th>Latest</th><th>Before</th><th>Trend</th></tr>${subs.map(s=>{const a=L[s]||[],l=a[a.length-1],p=a[a.length-2];
+    const tr=l&&p?(l.grade>p.grade?'<span class="up">▲ up</span>':l.grade<p.grade?'<span class="down">▼ down</span>':"same"):"–";
+    return `<tr><td>${esc(s)}</td><td>${l?`<span class="gnum">${l.grade}</span>`:"–"}</td><td>${p?p.grade:"–"}</td><td>${tr}</td></tr>`}).join("")}</table>`;
+  const gl=(S.grades||[]).slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,8);
+  $("grList").innerHTML=gl.length?gl.map(x=>`<li data-id="${x.id}"><span class="t">${esc(x.subject)} · ${esc(x.type)}<small style="display:block;color:var(--muted);font-size:.78rem">${wkLabel(x.date)}</small></span><em class="tag">${x.grade}</em><button class="del" aria-label="Delete grade">×</button></li>`).join(""):'<li class="empty">Log test, mock and report grades to track your average against your target.</li>';
+  /* study plan vs actual this week */
+  const act={};weekDays(0).forEach(k=>{const sj=(peek(k).study&&peek(k).study.subj)||{};for(const x in sj)act[x]=(act[x]||0)+sj[x]});
+  $("planRows").innerHTML=S.subjects.map(s=>{const pl=+(S.studyPlan||{})[s]||0,a=(act[s]||0)/60;
+    return `<div class="plrow"><span>${esc(s)}</span><div class="gbar" title="${r1(a)} of ${pl} h"><i style="width:${pl?Math.min(100,a/pl*100):0}%"></i></div><label style="display:flex;align-items:center;gap:4px"><input type="number" min="0" max="40" step="0.5" value="${pl||""}" data-plan="${esc(s)}" aria-label="Planned hours for ${esc(s)}" placeholder="0">h</label></div>`}).join("")+
+    `<p class="dsub">This week: ${r1(Object.values(act).reduce((a,b)=>a+b,0)/60)} h studied of ${r1(Object.values(S.studyPlan||{}).reduce((a,b)=>a+(+b||0),0))} h planned</p>`;
+  const dl=(S.deadlines||[]).filter(d=>daysTo(d.date)>=-1).sort((a,b)=>a.date<b.date?-1:1);
+  $("acDl").innerHTML=dl.length?dl.map(d=>`<li><span class="t">${esc(d.name)}</span><em class="tag">${dueTxt(daysTo(d.date))}</em></li>`).join(""):'<li class="empty">No upcoming deadlines. Add exams and due dates on the Study page.</li>';
+  /* topics */
+  const T=S.topics||{},cur=$("tpSubj").value;
+  $("tpBars").innerHTML=subs.filter(s=>(T[s]||[]).length).map(s=>{const a=T[s],d=a.filter(x=>x.done).length;return `<div class="plrow"><span>${esc(s)}</span><div class="gbar"><i style="width:${d/a.length*100}%"></i></div><span class="dsub">${d}/${a.length}</span></div>`}).join("");
+  const list=T[cur]||[];
+  $("tpList").innerHTML=list.length?list.map(x=>`<li class="${x.done?"done":""}" data-id="${x.id}"><input type="checkbox" ${x.done?"checked":""} aria-label="Revised"><span class="t">${esc(x.name)}</span><button class="del" aria-label="Delete topic">×</button></li>`).join(""):`<li class="empty">No topics for ${esc(cur||"this subject")} yet. Add the syllabus topics you need to revise.</li>`}
+$("grForm").onsubmit=e=>{e.preventDefault();const v=parseInt($("grVal").value);if(!(v>=1&&v<=7)){$("grVal").focus();return}
+  S.grades=[...(S.grades||[]),{id:uid(),subject:$("grSubj").value,grade:v,type:$("grType").value,date:$("grDate").value||today()}];$("grVal").value="";save();render()};
+$("grList").onclick=e=>{if(!e.target.matches(".del"))return;const id=e.target.closest("li").dataset.id;S.grades=S.grades.filter(x=>x.id!==id);save();render()};
+$("planRows").onchange=e=>{const s=e.target.dataset.plan;if(s===undefined)return;S.studyPlan={...(S.studyPlan||{}),[s]:Math.max(0,parseFloat(e.target.value)||0)};save();render()};
+$("tpSubj").onchange=()=>renderAcademics();
+$("tpForm").onsubmit=e=>{e.preventDefault();const n=$("tpName").value.trim(),s=$("tpSubj").value;if(!n){$("tpName").focus();return}
+  const T={...(S.topics||{})};T[s]=[...(T[s]||[]),{id:uid(),name:n,done:false}];S.topics=T;$("tpName").value="";save();render()};
+$("tpList").onclick=e=>{const li=e.target.closest("li[data-id]");if(!li)return;const s=$("tpSubj").value,T={...(S.topics||{})},a=(T[s]||[]).slice(),i=a.findIndex(x=>x.id===li.dataset.id);if(i<0)return;
+  if(e.target.matches("input"))a[i]={...a[i],done:e.target.checked};else if(e.target.matches(".del"))a.splice(i,1);else return;T[s]=a;S.topics=T;save();render()};
+
+/* ---------- Streaks & medals ---------- */
+function renderStreaks(){const ns=S.noStreaks||[];
+  $("nxList").innerHTML=ns.length?ns.map(x=>{const cur=daysSince(x.start),best=Math.max(x.best||0,cur);
+    return `<div class="srec" data-id="${x.id}"><div style="min-width:0;flex:1"><b>${esc(x.name)}</b><div class="dsub">Best ${best} days · ${nextMedal(cur)}</div>${medalRow(best)}</div><div style="display:grid;justify-items:end;gap:4px"><b class="n">${cur}d</b><button class="ghost" type="button" data-slip="1" style="padding:4px 10px;font-size:.8rem">I slipped</button><button class="del" type="button" data-rm="1" aria-label="Delete challenge">×</button></div></div>`}).join(""):'<p class="empty">No challenges yet. Start one above, like "No junk food".</p>';
+  $("hsList").innerHTML=S.habits.map(h=>{const cur=streak(d=>isDone(h,d)),best=Math.max(cur,bestRun(d=>isDone(h,d)));
+    return `<div class="srec"><div style="min-width:0;flex:1"><b>${esc(h.name)}</b><div class="dsub">Best ${best} days · ${nextMedal(cur)}</div>${medalRow(best)}</div><b class="n">${cur}d</b></div>`}).join("");
+  /* records */
+  const recs=[],ex={};for(const k in S.days)(S.days[k].train||[]).forEach(x=>{if(x.kind==="gym"&&x.kg){const n=x.name.toLowerCase();if(!ex[n]||e1rm(x)>e1rm(ex[n].x))ex[n]={x,k}}});
+  Object.values(ex).sort((a,b)=>e1rm(b.x)-e1rm(a.x)).slice(0,6).forEach(({x,k})=>recs.push([esc(x.name),`${x.kg} kg × ${x.reps}`,`est. 1-rep max ${Math.round(e1rm(x))} kg · ${wkLabel(k)}`]));
+  let ls=null;for(const k in S.days){const m=(S.days[k].study&&S.days[k].study.min)||0;if(m&&(!ls||m>ls.m))ls={m,k}}
+  if(ls)recs.push(["Longest study day",`${r1(ls.m/60)} h`,wkLabel(ls.k)]);
+  let bs=null;const wk={};for(const k in S.days){const h=S.days[k].sleep&&S.days[k].sleep.h;if(h){const m=monday(k);(wk[m]=wk[m]||[]).push(h)}}
+  for(const m in wk)if(wk[m].length>=4){const a=wk[m].reduce((x,y)=>x+y,0)/wk[m].length;if(!bs||a>bs.a)bs={a,m}}
+  if(bs)recs.push(["Best sleep week",`${r1(bs.a)} h a night`,`week of ${wkLabel(bs.m)}`]);
+  const pf=bestRun(d=>S.habits.length&&S.habits.every(h=>isDone(h,d)));if(pf)recs.push(["Longest perfect-day streak",`${pf} days`,"every habit done"]);
+  let wmax=null;for(const k in S.days){const b=S.days[k].bottles||0;if(b&&(!wmax||b>wmax.b))wmax={b,k}}if(wmax)recs.push(["Most water in a day",`${fmtB(wmax.b)} bottles`,wkLabel(wmax.k)]);
+  $("records").innerHTML=recs.length?recs.map(([a,b,c])=>`<div class="srec"><div><b>${a}</b><div class="dsub">${c}</div></div><b class="n" style="font-size:1.1rem">${b}</b></div>`).join(""):'<p class="empty">Records appear as you log gym sessions, study and sleep.</p>'}
+$("nxForm").onsubmit=e=>{e.preventDefault();const n=$("nxName").value.trim();if(!n){$("nxName").focus();return}S.noStreaks=[...(S.noStreaks||[]),{id:uid(),name:n,start:today(),best:0}];$("nxName").value="";save();render()};
+$("nxList").onclick=e=>{const row=e.target.closest(".srec");if(!row)return;const id=row.dataset.id,a=(S.noStreaks||[]).slice(),i=a.findIndex(x=>x.id===id);if(i<0)return;
+  if(e.target.dataset.slip){a[i]={...a[i],best:Math.max(a[i].best||0,daysSince(a[i].start)),start:today()}}else if(e.target.dataset.rm)a.splice(i,1);else return;S.noStreaks=a;save();render()};
+
+/* ---------- AI coaches ---------- */
+const COACHES={
+  sleep:{name:"Sleep coach",sub:"Bedtime, consistency, energy",role:"sleep coach focused on getting 8 hours, consistent bed and wake times, and better energy for study and training"},
+  food:{name:"Food coach",sub:"Calories, protein, water",role:"nutrition coach focused on hitting the user's calorie and protein targets with food they actually eat (they eat a lot of Indian food), plus water intake"},
+  fitness:{name:"Fitness coach",sub:"Gym, cardio, progress",role:"strength and fitness coach focused on progressive overload in the gym, running, and consistency with the weekly training goal"},
+  study:{name:"Academic tutor",sub:"IB study, grades, deadlines",role:"IB Diploma study coach focused on planning revision, deadlines, and raising grades towards the user's target average"}
+};
+let coachSel="sleep";const chats={sleep:[],food:[],fitness:[],study:[]};
+function coachTips(c){const t=[],r=peek(today()),ks=last7();
+  if(c==="sleep"){const hs=ks.map(k=>peek(k).sleep&&peek(k).sleep.h).filter(Boolean);
+    if(!r.sleep)t.push("You haven't logged last night's sleep yet. Log it on the Sleep page.");
+    if(hs.length){const a=hs.reduce((x,y)=>x+y,0)/hs.length;t.push(`Your average over the last ${hs.length} logged nights is ${r1(a)} h${a<8?`, ${r1(8-a)} h short of 8 h.`:", right on target."}`);
+      const beds=ks.map(k=>peek(k).sleep&&peek(k).sleep.bed).filter(Boolean).map(b=>{let [h,m]=b.split(":").map(Number);if(h<12)h+=24;return h*60+m});
+      if(beds.length>2){const sp=Math.max(...beds)-Math.min(...beds);if(sp>60)t.push(`Your bedtime varied by ${Math.round(sp/60*10)/10} h this week. A steadier bedtime makes waking up easier.`)}}
+    t.push(`To wake at ${S.wakeTarget||"06:30"}, be in bed by ${bedtime()}.`)}
+  if(c==="food"){const tg=kcalTarget(),e=Math.round(eaten(r)),pt=protTarget(),pe=Math.round(eatenP(r)),b=r.bottles||0;
+    if(!tg)t.push("Set your calorie target in Training → Measurements so I can tell you how much more to eat.");
+    else t.push(e<tg?`${(tg-e).toLocaleString()} kcal left today (${e.toLocaleString()} of ${tg.toLocaleString()}).`:`You're ${(e-tg).toLocaleString()} kcal over today's target.`);
+    if(pt)t.push(pe<pt?`${pt-pe} g protein to go. Easy wins: paneer, dal with extra lentils, eggs, chicken, Greek yoghurt.`:"Protein target reached today.");
+    if(b<S.bottleGoal)t.push(`${fmtB(S.bottleGoal-b)} more bottle${S.bottleGoal-b===1?"":"s"} of water to hit your goal.`)}
+  if(c==="fitness"){const g=G(),tw=trainedThisWeek(),left=g.trainDays-tw,dl=7-((new Date().getDay()+6)%7)-1;
+    t.push(left>0?`${tw} of ${g.trainDays} sessions done this week; ${left} to go with ${dl+1} day${dl?"s":""} left.`:`Weekly goal hit: ${tw} sessions.`);
+    const ex={};for(const k of Object.keys(S.days).sort())(S.days[k].train||[]).forEach(x=>{if(x.kind==="gym")ex[x.name]={x,k}});
+    const top=Object.values(ex).sort((a,b)=>a.k<b.k?1:-1).slice(0,2);
+    top.forEach(({x})=>{if(x.kg)t.push(`${x.name}: last ${x.sets} × ${x.reps} @ ${x.kg} kg. Next, try ${r1(x.kg+(x.kg<20?1:2.5))} kg × ${x.reps} or ${x.kg} kg × ${x.reps+1}.`)});
+    if(!top.length)t.push("Log a gym session or run to get progression tips.")}
+  if(c==="study"){const sm=(r.study&&r.study.min)||0,g=G(),avg=ibAverage();
+    t.push(sm>=120?"Deep study goal done today.":`${120-sm} min of deep study left today.`);
+    const nd=(S.deadlines||[]).filter(d=>daysTo(d.date)>=0).sort((a,b)=>a.date<b.date?-1:1).slice(0,2);nd.forEach(d=>t.push(`${d.name} is ${dueTxt(daysTo(d.date))}.`));
+    if(avg)t.push(`Current average ${r1(avg)} vs target ${g.ibAvg}${avg<g.ibAvg?`, ${r1(g.ibAvg-avg)} to make up.`:"."}`);
+    const L=latestGrades(),low=gradeSubjects().filter(s=>L[s]).sort((a,b)=>L[a][L[a].length-1].grade-L[b][L[b].length-1].grade)[0];
+    if(low)t.push(`Your lowest subject right now is ${low} (${L[low][L[low].length-1].grade}). Give it extra time this week.`);
+    const act={};weekDays(0).forEach(k=>{const sj=(peek(k).study&&peek(k).study.subj)||{};for(const x in sj)act[x]=(act[x]||0)+sj[x]});
+    const behind=Object.entries(S.studyPlan||{}).filter(([s,h])=>h>0&&(act[s]||0)/60<h*.5).map(([s])=>s);if(behind.length)t.push(`Behind plan this week: ${behind.join(", ")}.`)}
+  return t}
+function coachContext(){const ks=last7(),g=G();return JSON.stringify({today:today(),goals:g.text,targets:{kcal:kcalTarget(),protein_g:protTarget(),water_bottles:S.bottleGoal,bottle_L:S.bottleL,training_days_week:g.trainDays,ib_average:g.ibAvg,wake:S.wakeTarget},
+  profile:S.profile,
+  last7:ks.map(k=>{const r=peek(k);return{date:k,sleep_h:r.sleep&&r.sleep.h,kcal:Math.round(eaten(r))||0,protein_g:Math.round(eatenP(r))||0,water_bottles:r.bottles||0,study_min:(r.study&&r.study.min)||0,study_by_subject:r.study&&r.study.subj,training:(r.train||[]).map(x=>x.kind==="gym"?`${x.name} ${x.sets}x${x.reps}@${x.kg}kg`:`${x.name} ${x.km||""}km ${x.min||""}min`),foods:(r.food||[]).map(f=>f.name),weight:r.weight}}),
+  deadlines:(S.deadlines||[]).filter(d=>daysTo(d.date)>=0).map(d=>({name:d.name,date:d.date})),grades:latestGrades(),study_plan_h:S.studyPlan})}
+function renderCoaches(){if(!COACHES[coachSel])coachSel="sleep";const c=COACHES[coachSel];
+  $("coachPick").innerHTML=Object.entries(COACHES).map(([k,v])=>`<a class="cpick${k===coachSel?" on":""}" href="#coach-${k}" style="text-decoration:none"><b>${v.name}</b><small>${v.sub}</small></a>`).join("");
+  $("coachName").textContent=c.name;$("coachTips").innerHTML=coachTips(coachSel).map(x=>`<li>${esc(x)}</li>`).join("");
+  $("chatLog").innerHTML=chats[coachSel].map(m=>`<div class="msg ${m.role==="user"?"me":"ai"}">${esc(m.content)}</div>`).join("");$("chatLog").scrollTop=1e6;
+  $("coachMode").textContent=aiCfg.key?"Answers come from Claude using your last 7 days of data and your goals.":"Free mode: tips from your own data. Add a Claude API key in Settings for full answers to any question."}
+$("chatForm").onsubmit=async e=>{e.preventDefault();const q=$("chatIn").value.trim();if(!q)return;const c=coachSel,log=chats[c];log.push({role:"user",content:q});$("chatIn").value="";renderCoaches();
+  if(!aiCfg.key){log.push({role:"assistant",content:coachTips(c).join("\n")+"\n\nFor answers to any question, add a Claude API key in Settings."});renderCoaches();return}
+  log.push({role:"assistant",content:"Thinking…"});renderCoaches();
+  try{const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":aiCfg.key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+      body:JSON.stringify({model:aiCfg.model||"claude-haiku-5-5",max_tokens:700,system:`You are the user's ${COACHES[c].role}, inside their personal Lock In app. ${G().name?"Their name is "+G().name+". ":""}Use their real data below. Be specific, practical and honest, and keep answers short (under 150 words) unless asked for more. Don't diagnose medical conditions; for health concerns, suggest seeing a doctor.\n\nUser data (JSON): ${coachContext()}`,
+      messages:log.slice(0,-1).filter(m=>m.content!=="Thinking…").slice(-12)})});
+    const j=await r.json();log.pop();
+    if(!r.ok)log.push({role:"assistant",content:`Couldn't get an answer: ${(j.error&&j.error.message)||r.status}. Check your API key and model in Settings.`});
+    else log.push({role:"assistant",content:(j.content||[]).map(x=>x.text||"").join("").trim()||"(No answer)"})}
+  catch(err){log.pop();log.push({role:"assistant",content:navigator.onLine?"Couldn't reach Claude. Try again in a moment.":"You're offline. Here are tips from your data instead:\n"+coachTips(c).join("\n")})}
+  renderCoaches()};
+
 /* ---------- Routing ---------- */
-const VIEWS={review:renderReview,settings:()=>{try{renderSync()}catch(e){}},history:renderHistory,study:renderStudy,sleep:renderSleep,training:renderTraining,chores:renderChores,plan:renderPlan,water:renderWater};
-function render(){renderSubjects();const h=location.hash.slice(1);const v=VIEWS[h]?h:h.startsWith("habit-")?"custom":"home";
+const VIEWS={week:renderWeekCal,academics:renderAcademics,coaches:renderCoaches,streaks:renderStreaks,review:renderReview,settings:()=>{renderSwatches();fillGoals();try{renderSync()}catch(e){}},history:renderHistory,study:renderStudy,sleep:renderSleep,training:renderTraining,chores:renderChores,plan:renderPlan,water:renderWater};
+function render(){applyTheme();renderSubjects();let h=location.hash.slice(1);if(h.startsWith("coach-")){coachSel=h.slice(6);h="coaches"}const v=VIEWS[h]?h:h.startsWith("habit-")?"custom":"home";
+  document.querySelectorAll("#side a").forEach(a=>a.classList.toggle("on",a.dataset.nav===v));
   document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+v);
-  renderHome();if(VIEWS[v])VIEWS[v]();if(v==="custom")renderCustom()}
+  renderHome();if(v==="home")renderDash();if(VIEWS[v])VIEWS[v]();if(v==="custom")renderCustom()}
 let lastHash=null;
 addEventListener("hashchange",()=>{render();scrollTo(0,0)});
 let curDay=today();setInterval(()=>{if(today()!==curDay){curDay=today();render()}},60000);
