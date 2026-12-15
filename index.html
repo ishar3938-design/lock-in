@@ -1730,7 +1730,8 @@ async function connect(){SB=null;user=null;
   if(!window.supabase){smsg("Sync needs an internet connection the first time you open the app.");renderSync();return}
   try{SB=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true}})}catch(e){smsg("That project URL or key doesn't look right.");renderSync();return}
   SB.auth.onAuthStateChange((ev,ses)=>{const was=user;user=ses?ses.user:null;renderSync();if(user&&!was)sync()});
-  const {data}=await SB.auth.getSession();user=data.session?data.session.user:null;renderSync();
+  const slow=setTimeout(()=>{if(!user){renderSync();smsg("Can't reach the sync server right now. Your changes are saved on this device and will sync when it's back.")}},5000);
+  const {data}=await SB.auth.getSession();clearTimeout(slow);user=data.session?data.session.user:null;renderSync();
   if(user)sync();else smsg("Sign in, or create an account the first time.")}
 $("sbUrl").value=cfg.url||"";$("sbKey").value=cfg.key||"";
 $("syncSetup").onsubmit=e=>{e.preventDefault();cfg={url:$("sbUrl").value.trim().replace(/\/$/,""),key:$("sbKey").value.trim()};
